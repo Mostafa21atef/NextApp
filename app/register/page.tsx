@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import React from "react";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -15,9 +16,10 @@ export default function RegisterPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+ const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  setForm({ ...form, [e.target.name]: e.target.value });
+};
+
 
   const validate = () => {
     if (!form.fullName || form.fullName.length < 3)
@@ -37,49 +39,52 @@ export default function RegisterPage() {
     return "";
   };
 
-  const handleRegister = async (e) => {
-    e.preventDefault();
-    const message = validate();
-    if (message) {
-      setError(message);
-      return;
-    }
+const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  const message = validate();
+  if (message) {
+    setError(message);
+    return;
+  }
 
-    setError("");
-    setLoading(true);
+  setError("");
+  setLoading(true);
 
-    try {
-      const formData = new FormData();
-      formData.append("name", form.fullName);
-      formData.append("email", form.email);
-      formData.append("password", form.password);
-      formData.append("password_confirmation", form.password);
-      formData.append("mobile", form.phone);
-      formData.append("mobile_country_code", form.countryCode.replace("+", ""));
-      formData.append("type", "client");
-      formData.append("fcm_token", "test");
+  try {
+    const formData = new FormData();
+    formData.append("name", form.fullName);
+    formData.append("email", form.email);
+    formData.append("password", form.password);
+    formData.append("password_confirmation", form.password);
+    formData.append("mobile", form.phone);
+    formData.append("mobile_country_code", form.countryCode.replace("+", ""));
+    formData.append("type", "client");
+    formData.append("fcm_token", "test");
 
-      const res = await fetch("https://tinytales.trendline.marketing/api/auth/register", {
+    const res = await fetch(
+      "https://tinytales.trendline.marketing/api/auth/register",
+      {
         method: "POST",
         body: formData,
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        setError(data.message || "Registration failed.");
-      } else {
-        // التسجيل ناجح، احفظ التوكن لو حبيت أو روح للصفحة التالية
-        localStorage.setItem("token", data.data.token);
-        router.push("/verify");
       }
-    } catch (err) {
-      console.log(err);
-      setError("Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
+    );
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      setError(data.message || "Registration failed.");
+    } else {
+      localStorage.setItem("token", data.data.token);
+      router.push("/verify");
     }
-  };
+  } catch (err) {
+    console.log(err);
+    setError("Something went wrong. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-r from-purple-400 to-pink-500">
