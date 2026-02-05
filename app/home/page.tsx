@@ -5,7 +5,7 @@ import Rating from "@/components/Rating";
 import ReviewsList from "@/components/Reviews/ReviewsList";
 import SimilarItems from "@/components/SimilarItems";
 import Footer from "@/components/Footer";
-
+import { Review } from "@/components/Reviews/types";
 
 export default function Page() {
   const productData = {
