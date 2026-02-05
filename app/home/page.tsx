@@ -3,8 +3,6 @@ import ProductHeader from "@/components/ProductHeader";
 import ProductDetails from "@/components/ProductDetails";
 import Rating from "@/components/Rating";
 import ReviewsList from "@/components/Reviews/ReviewsList";
-import { Review } from "@/components/Reviews/types";
-import type { NextPage } from "next";
 import SimilarItems from "@/components/SimilarItems";
 import Footer from "@/components/Footer";
 
